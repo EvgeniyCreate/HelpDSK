@@ -1,0 +1,1723 @@
+/*
+ * Переиспользуемые компоненты: меню, карточки, таблицы, статусы, кнопки.
+ */
+
+.menu {
+    width: clamp(240px, 24vw, 342px);
+    flex: none;
+    padding: 24px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 18px;
+    font-size: 18px;
+    border: 1px solid transparent;
+}
+
+/* Активная вкладка выделяется обводкой акцентного цвета — заметно во всех ролях. */
+.menu a.on {
+    background: var(--sel);
+    border-color: var(--ac);
+    font-weight: 600;
+}
+
+.menu a.new {
+    background: #e6cfff;
+    font-weight: 600;
+}
+
+.gear {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    display: grid !important;
+    place-items: center;
+    font-size: 24px;
+    margin-top: 8px;
+    padding: 0 !important;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Сбрасываем flex от .card, чтобы .main растягивался по высоте */
+.card.main {
+    flex: 1 1 auto;
+    height: auto;
+}
+
+/* Строки таблиц используют собственный класс .trow: служебный класс
+   Quasar .row есть у полей ввода и кнопок, переопределять его нельзя. */
+.main .trow {
+    display: grid;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--bd);
+    background: #fff;
+    gap: 12px;
+}
+
+.main .trow > * {
+    min-width: 0;
+}
+
+.due-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.due-kind {
+    font-size: 11px;
+    line-height: 1.2;
+    opacity: .65;
+}
+
+.due-date {
+    line-height: 1.3;
+}
+
+.main .trow {
+    width: 100%;
+}
+
+.main .rows {
+    flex: 1 0 auto;
+    overflow: auto;
+    min-height: 180px;
+}
+
+.main .head {
+    background: var(--hd);
+    border: 1px solid var(--bd);
+    font-weight: 600;
+    padding: 14px 20px;
+}
+
+/* Шапка повторяет сетку столбцов таблицы: фильтры и обычные подписи
+   стоят каждый над своим столбцом. */
+.main .head.filters {
+    align-items: center;
+}
+
+.filter-cell {
+    min-width: 0;
+}
+
+.filter-cell.static {
+    display: flex;
+    align-items: center;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--tx);
+}
+
+.filter-static {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 !important;
+    color: var(--tx) !important;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+.filter-btn .q-btn__content {
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 6px;
+}
+
+.filter-btn .q-btn__content > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-icon {
+    font-size: 18px;
+}
+
+.filter-btn.active {
+    background: var(--sel);
+}
+
+.filter-menu {
+    min-width: 240px;
+    max-width: min(360px, 92vw);
+}
+
+.filter-search {
+    width: 100%;
+    padding: 4px 8px 8px;
+}
+
+.filter-list {
+    width: 100%;
+    max-height: 260px;
+    overflow: auto;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+}
+
+.filter-list .q-item {
+    width: 100%;
+    min-height: 36px;
+}
+
+.filter-list .q-item__label {
+    white-space: normal;
+}
+
+.filter-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.filter-actions .filter-reset {
+    color: var(--ac) !important;
+}
+
+.filter-actions .filter-apply {
+    background: var(--ac) !important;
+    color: #fff !important;
+}
+
+.filter-date {
+    width: 100%;
+}
+
+/* Поиск по теме и сообщениям над фильтрами. */
+.ticket-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.search-field {
+    display: flex;
+    flex: 1 1 240px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    background: var(--hd);
+    color: var(--tx);
+}
+
+.search-icon {
+    font-size: 20px;
+    color: var(--tx);
+}
+
+.ticket-search .search-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-search .search-input .q-field__control {
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+}
+
+.ticket-search .search-input .q-field__native {
+    font: 400 16px Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--tx);
+}
+
+/* Переключатель просроченных заявок рядом с поиском. */
+.overdue-filter {
+    height: 54px;
+    padding: 0 18px;
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    background: var(--hd);
+    color: var(--tx) !important;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+.overdue-filter.active {
+    border-color: var(--ac);
+    color: var(--ac) !important;
+    box-shadow: inset 0 0 0 1px var(--ac);
+}
+
+/* Переключатель сортировки по планируемой дате в заголовке «Срок». */
+.sort-due-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.sort-arrow {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.sort-due-btn.active {
+    color: var(--ac) !important;
+}
+
+/* Сводка администратора по статусам и просроченным заявкам. */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    flex: none;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 72px;
+    padding: 10px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    background: var(--hd);
+    color: var(--tx) !important;
+    text-transform: none;
+}
+
+.summary-card .q-btn__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.summary-value {
+    font: 700 22px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.summary-label {
+    font: 400 12px Inter, "Segoe UI", Arial, sans-serif;
+    opacity: .75;
+}
+
+.summary-card.summary-overdue {
+    border-color: #d97706;
+    color: #b45309 !important;
+}
+
+@media (max-width: 1100px) {
+    .summary-grid {
+        grid-template-columns: repeat(7, minmax(110px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+}
+
+@media (max-width: 560px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* На невысоких окнах оставляем больше места списку заявок. */
+@media (max-height: 750px) {
+    .main {
+        padding: 16px 20px 12px;
+        gap: 14px;
+    }
+
+    .list-view {
+        gap: 8px;
+    }
+
+    .summary-card {
+        min-height: 58px;
+        padding: 7px 12px;
+    }
+
+    .summary-value {
+        font-size: 19px;
+    }
+
+    .main .head.filters {
+        padding: 10px 16px;
+    }
+}
+
+/* Непрочитанные заявки выделяются акцентной полосой. */
+.main .trow.unread {
+    border-color: var(--ac);
+    box-shadow: inset 3px 0 0 var(--ac);
+}
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Список и встроенная форма создания занимают карточку целиком. */
+.list-view,
+.create-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+.list-view {
+    overflow-y: auto;
+}
+
+.create-view {
+    overflow: auto;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex: none;
+}
+
+.create-ticket-btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ac) !important;
+    color: #fff !important;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+.create-submit {
+    height: 44px;
+    padding: 0 24px;
+    border: 1px solid var(--ac);
+    border-radius: 999px;
+    background: var(--ac) !important;
+    color: #fff !important;
+    text-transform: none;
+}
+
+.create-cancel {
+    height: 44px;
+    padding: 0 24px;
+    border: 1px solid var(--ac);
+    border-radius: 999px;
+    background: transparent !important;
+    color: var(--ac) !important;
+    text-transform: none;
+}
+
+.ticket-create .q-field__label,
+.ticket-create .q-field__native {
+    color: var(--tx);
+}
+
+/* Встроенная в таблицу форма новой заявки. */
+.ticket-create {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+    border: 1px solid var(--bd);
+    border-radius: 24px;
+    background: var(--hd);
+}
+
+.ticket-create-title {
+    font: 700 22px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.ticket-create-input {
+    width: 100%;
+}
+
+.ticket-create-icon {
+    color: var(--tx);
+    opacity: .7;
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+/* Сообщение об ошибке рядом с полем формы. */
+.field-error {
+    margin: -8px 0 0;
+    color: #b91c1c;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+/* Требования и подсказки к полям формы. */
+.field-hint {
+    margin-top: 2px;
+    color: var(--tx);
+    font: 400 12px Inter, "Segoe UI", Arial, sans-serif;
+    opacity: .6;
+}
+
+.admin-create .field-hint {
+    margin-top: -14px;
+}
+
+.confirm-card .field-hint {
+    margin-top: -8px;
+}
+
+/* Кнопка показа пароля в стандартном outlined-поле. */
+.password-eye {
+    color: var(--tx) !important;
+}
+
+.password-eye:hover {
+    color: var(--ac) !important;
+}
+
+/* Единый вид outlined-полей Quasar на всех страницах. */
+.q-field--outlined .q-field__control {
+    border-radius: 16px;
+    background: #fff;
+}
+
+.q-field--outlined .q-field__control:before {
+    border-color: var(--bd);
+}
+
+.q-field--outlined.q-field--focused .q-field__control:before,
+.q-field--outlined.q-field--focused .q-field__control:after {
+    display: none !important;
+}
+
+.q-field--outlined.q-field--focused .q-field__control {
+    box-shadow: inset 0 0 0 1px var(--ac);
+}
+
+.q-field--outlined.q-field--focused .q-field__label {
+    color: var(--ac);
+}
+
+.q-field--outlined .q-field__native,
+.q-field--outlined .q-field__input {
+    color: var(--tx);
+}
+
+/* Рабочий календарь: поля времени и даты с собственными пикерами. */
+.calendar-time-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.calendar-time-input {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.picker-icon {
+    cursor: pointer;
+    color: var(--ac);
+}
+
+.picker-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+.picker-actions .q-btn,
+.picker-actions .q-btn .q-btn__content {
+    color: var(--ac) !important;
+    -webkit-text-fill-color: var(--ac) !important;
+}
+
+/* Переключатели и пикеры используют акцент текущей роли. */
+.q-toggle__inner {
+    color: var(--ac) !important;
+}
+
+.q-time .q-time__header {
+    background: var(--ac) !important;
+}
+
+.q-time .q-time__clock-position--active,
+.q-date .bg-primary {
+    background: var(--ac) !important;
+    color: #fff !important;
+}
+
+.q-time .q-time__clock-pointer {
+    background: var(--ac) !important;
+}
+
+.q-date .q-date__header {
+    background: var(--ac) !important;
+}
+
+/* Поле выбора кабинета с поиском и прокручиваемым списком. */
+.ticket-create-select {
+    width: 100%;
+}
+
+.ticket-create-select-btn {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    background: #fff !important;
+    color: var(--tx) !important;
+    text-transform: none;
+}
+
+.ticket-create-select-btn .q-btn__content {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.ticket-create-select-text {
+    flex: 1;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.ticket-create-select-label {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.ticket-create-select-value {
+    max-width: 100%;
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticket-create-select-arrow {
+    margin-left: auto;
+    font-size: 20px;
+}
+
+.cabinet-menu {
+    min-width: 320px;
+    max-width: min(480px, 92vw);
+}
+
+.cabinet-list {
+    max-height: 220px;
+}
+
+.ticket-create .q-field--outlined .q-field__control {
+    border-radius: 16px;
+    background: #fff;
+}
+
+.ticket-create .q-field--outlined:not(.q-field--focused) .q-field__control:before {
+    border-color: var(--bd);
+}
+
+.ticket-create .q-field--outlined.q-field--focused .q-field__control:after {
+    border-color: var(--ac);
+}
+
+.ticket-create .q-field__label,
+.ticket-create .q-field__native {
+    color: var(--tx);
+}
+
+.ticket-create-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+    margin-top: auto;
+}
+
+/* Колонки заявителя: дата, сроки принятия и выполнения, статус, кабинет,
+   категория, тема, комментарий, исполнитель. */
+.u .main .trow {
+    grid-template-columns: 100fr 150fr 120fr 130fr 130fr 150fr 220fr 130fr;
+    gap: 12px;
+}
+
+/* Таблица управления пользователями: email, имя, роль, действия. */
+.main.admin-users .trow,
+.s .main.admin-users .trow {
+    grid-template-columns: 1.5fr 1.2fr 1fr 120px;
+    gap: 12px;
+}
+
+/* Админские страницы: пользователи и кабинеты. */
+.admin-primary-btn {
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--ac) !important;
+    color: #fff !important;
+    text-transform: none;
+}
+
+.admin-primary-btn.q-btn--disabled,
+.admin-primary-btn.disabled,
+.admin-primary-btn[disabled] {
+    opacity: .45 !important;
+    cursor: not-allowed;
+}
+
+.create-submit.q-btn--disabled,
+.create-submit.disabled,
+.create-cancel.q-btn--disabled,
+.create-cancel.disabled,
+.btn1.q-btn--disabled,
+.btn1.disabled,
+.danger-btn.q-btn--disabled,
+.danger-btn.disabled {
+    opacity: .45 !important;
+    cursor: not-allowed;
+}
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.cabinet-create-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.cabinet-create-row .admin-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+}
+
+.cabinet-create-row .admin-primary-btn {
+    flex: none;
+}
+
+.admin-toolbar .admin-primary-btn {
+    height: 56px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--ac) !important;
+    color: #fff !important;
+    text-transform: none;
+}
+
+.admin-search {
+    flex: 1 1 240px;
+    max-width: 380px;
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 190px 40px 40px;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.admin-row .admin-avatar .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+}
+
+.admin-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.admin-user-name,
+.admin-user-email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-user-name {
+    color: var(--tx);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.admin-user-email {
+    font-size: 13px;
+    opacity: .7;
+}
+
+.admin-role-select {
+    width: 100%;
+}
+
+.admin-role-select .q-field__native,
+.admin-role-select .q-field__label {
+    color: var(--tx);
+}
+
+.admin-role-select .q-field--outlined.q-field--focused .q-field__control:after {
+    border-color: var(--ac) !important;
+}
+
+.admin-role-select .q-field--outlined .q-field__control:before {
+    border-color: var(--bd);
+}
+
+/* Активный пункт меню ролей — в цвете роли, а не синий Quasar. */
+.role-menu .q-item--active,
+.q-menu .q-item--active {
+    background: var(--sel) !important;
+    color: var(--ac) !important;
+}
+
+.role-menu .q-item--active .q-item__label,
+.q-menu .q-item--active .q-item__label {
+    color: var(--ac) !important;
+}
+
+::selection {
+    background: var(--ac);
+    color: #fff;
+}
+
+.admin-delete {
+    color: var(--bad-tx) !important;
+}
+
+.admin-password {
+    color: var(--ac) !important;
+}
+
+.admin-password-input {
+    width: 100%;
+}
+
+.admin-delete.q-btn--disabled,
+.admin-delete[disabled] {
+    opacity: .35 !important;
+    cursor: not-allowed;
+}
+
+.location-row {
+    grid-template-columns: minmax(0, 1fr) 140px 40px;
+}
+
+.admin-tag {
+    width: fit-content;
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--hd);
+    font-size: 12px;
+}
+
+.admin-tag.custom {
+    background: var(--st-o);
+}
+
+.admin-location-count {
+    font-size: 14px;
+    opacity: .75;
+}
+
+.admin-empty {
+    padding: 20px;
+    opacity: .7;
+}
+
+.admin-create {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: none;
+    padding: 20px;
+    border: 1px solid var(--bd);
+    border-radius: 24px;
+    background: var(--sel);
+}
+
+.admin-create-title {
+    font: 700 22px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.admin-create-input {
+    width: 100%;
+}
+
+.admin-create .q-field--outlined .q-field__control {
+    border-radius: 16px;
+    background: #fff;
+    min-height: 52px;
+}
+
+.admin-create .q-field--outlined .q-field__control:before {
+    border-color: var(--bd);
+}
+
+.admin-create .q-field--outlined.q-field--focused .q-field__control:after {
+    border-color: var(--ac);
+}
+
+.admin-create .q-field__label,
+.admin-create .q-field__native {
+    color: var(--tx);
+}
+
+.admin-create-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.admin-cancel {
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--ac);
+    border-radius: 999px;
+    color: var(--ac) !important;
+    text-transform: none;
+}
+
+.confirm-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(380px, calc(100vw - 32px));
+    padding: 22px;
+    border-radius: 18px;
+}
+
+.confirm-title {
+    color: var(--tx);
+    font: 700 18px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.confirm-hint {
+    font-size: 14px;
+    opacity: .75;
+}
+
+.confirm-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.danger-btn {
+    border-radius: 999px;
+    background: var(--bad-tx) !important;
+    color: #fff !important;
+}
+
+/* Колонки исполнителя и администратора: дата, сроки принятия и выполнения,
+   статус, кабинет, категория, тема, комментарий, исполнитель, отправитель. */
+.s .main .trow {
+    grid-template-columns: 90fr 150fr 120fr 125fr 125fr 150fr 200fr 130fr 130fr;
+}
+
+.pill {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--pill);
+    overflow-wrap: anywhere;
+}
+
+.ticket-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+}
+
+.overdue-mark {
+    padding: 5px 9px;
+    border: 1px solid var(--bad-bd);
+    background: var(--bad-bg);
+    color: var(--bad-tx);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Цвета статусов задаются токенами роли, чтобы бейдж не выбивался из темы. */
+.st-r {
+    background: var(--st-r);
+}
+
+.st-o {
+    background: var(--st-o);
+}
+
+.act {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.why {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.why div {
+    background: var(--rb);
+    border: 1px solid var(--rbd);
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 400;
+}
+
+.auth-logout:hover {
+    text-decoration: underline;
+}
+
+/* Футер бокового меню: имя пользователя с ролью и кнопка выхода в одну строку */
+.menu-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--bd);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-user {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 8px 12px 16px;
+}
+
+.menu-user-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tx);
+}
+
+.menu-user-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tx);
+}
+
+.auth-logout {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tx);
+    text-decoration: none;
+}
+
+/* Кнопка создать пользователя над таблицей */
+.users-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--bd);
+}
+
+.create-btn,
+.create-label {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--btn-text);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.create-btn:hover,
+.create-label:hover {
+    background: var(--accent-hover);
+}
+
+/* Шапка заявки: тема и статус стоят на одном уровне в общей рамке. */
+.ticket-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 12px 20px;
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+    background: var(--rb);
+}
+
+/* Длинная тема переносится, а не растягивает рамку. */
+.ticket-header-topic {
+    flex: 1 1 140px;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ticket-header-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.ticket-state-notes {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ticket-state-note {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--hd);
+    color: var(--tx);
+    font-size: 13px;
+}
+
+/* Категория и планируемая дата под шапкой заявки. */
+/* Кнопка возврата к списку заявок в шапке чата. */
+.chat-back {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--tx);
+    font-size: 18px;
+}
+
+.chat-back:hover {
+    background: var(--hd);
+}
+
+/* Кнопка выпадающего меню переходов статуса. */
+.status-menu {
+    color: var(--tx) !important;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+/* Действия исполнителя в шапке заявки. */
+.ticket-action {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font: 600 13px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+.ticket-action.accept {
+    background: var(--ac) !important;
+    color: #fff !important;
+}
+
+.ticket-action.finish {
+    border: 1px solid var(--ac) !important;
+    color: var(--ac) !important;
+}
+
+.ticket-action.reject {
+    border: 1px solid var(--bad-tx) !important;
+    color: var(--bad-tx) !important;
+}
+
+.history-open {
+    color: var(--tx) !important;
+    font: 600 13px Inter, "Segoe UI", Arial, sans-serif;
+    text-transform: none;
+}
+
+.history-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(520px, calc(100vw - 32px));
+    max-height: min(620px, calc(100vh - 48px));
+    padding: 22px;
+    border-radius: 20px;
+}
+
+.history-title {
+    color: var(--tx);
+    font: 700 20px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.history-heading {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.history-planned {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: var(--hd);
+    color: var(--tx);
+    font-weight: 600;
+}
+
+.history-subtitle {
+    margin-top: 4px;
+    color: var(--tx);
+    font: 700 15px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+    align-items: stretch;
+}
+
+.history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+}
+
+.history-action {
+    color: var(--tx);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.history-meta {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.history-empty {
+    opacity: .7;
+}
+
+.history-close {
+    align-self: flex-end;
+    color: var(--ac) !important;
+}
+
+/* Диалог отклонения заявки. */
+.reject-dialog {
+    width: min(420px, calc(100vw - 32px));
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--rb);
+}
+
+.reject-dialog-title {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.reject-dialog-reason {
+    width: 100%;
+}
+
+.reject-dialog-actions {
+    justify-content: flex-end;
+    width: 100%;
+}
+
+/* Плашка с причиной отклонения заявки в чате: заметна,
+   но не выглядит очередным сообщением в ленте. */
+.reject-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 18px;
+    border: 1px solid var(--bad-bd);
+    border-left: 4px solid var(--bad-tx);
+    border-radius: 14px;
+    background: var(--bad-bg);
+    color: var(--bad-tx);
+    font-size: 14px;
+}
+
+.reject-banner-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.reject-banner-reason {
+    font-size: 15px;
+    color: var(--tx);
+    overflow-wrap: anywhere;
+}
+
+.reject-banner-meta {
+    font-size: 12px;
+    opacity: .8;
+}
+
+/* Кнопка удаления пользователя */
+.delete-link {
+    color: #be123c;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.delete-link:hover {
+    text-decoration: underline;
+}
+
+/* Обёртки статического HTML внутри интерактивных контейнеров страницы. */
+.slot {
+    display: contents;
+}
+
+/* Поле ввода и кнопка отправки в чате заявки. */
+.cin .chat-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.cin .chat-field .q-field__control {
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+}
+
+.cin .chat-field .q-field__native {
+    font: 400 16px Anybody, "Segoe UI", Arial, sans-serif;
+    color: var(--tx);
+}
+
+.cin .chat-send {
+    flex: none;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--ac) !important;
+    color: #fff !important;
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Плашка вместо поля ввода, когда переписка по заявке закрыта. */
+.chat-closed {
+    padding: 12px 20px;
+    border: 1px dashed var(--bd);
+    border-radius: 14px;
+    font-size: 14px;
+    opacity: .75;
+}
+
+/* Верхняя панель с именем, ролью и выходом. */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: var(--ac);
+}
+
+.topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin-right: auto;
+}
+
+.brand {
+    color: #fff;
+    font: 700 20px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.brand-sep {
+    color: rgba(255, 255, 255, .5);
+    font: 400 20px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.brand-page {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, .85);
+    font: 500 16px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.topbar-user-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+}
+
+.topbar-name {
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #fff;
+    font: 600 15px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.topbar-role {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .75);
+}
+
+.topbar-logout,
+.rail-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    color: var(--tx);
+}
+
+.topbar-logout:hover,
+.rail-toggle:hover {
+    background: var(--sel);
+}
+
+/* Выдвижное меню-столбик: свёрнуто — только иконки. */
+.rail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 64px;
+    flex: none;
+    padding: 10px 8px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 20px var(--sh);
+    overflow: hidden;
+}
+
+.rail.open {
+    width: 230px;
+}
+
+/* Кнопка меню находится в самом столбике. */
+.rail .rail-toggle {
+    margin: 0 auto 4px;
+}
+
+.rail.open .rail-toggle {
+    margin-left: 4px;
+}
+
+.rail-items,
+.rail-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rail-bottom {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--bd);
+}
+
+.rail-profile {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 8px;
+    border: 1px solid var(--bd) !important;
+    border-radius: 14px;
+    background: transparent !important;
+    color: var(--tx) !important;
+    text-transform: none;
+}
+
+.rail-profile .q-btn__content {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+}
+
+.rail.open .rail-profile .q-btn__content {
+    justify-content: flex-start;
+}
+
+.rail-profile .rail-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+}
+
+/* Карточка аккаунта по клику на аватар. */
+.account-card {
+    width: min(360px, calc(100vw - 32px));
+    padding: 24px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.account-name {
+    color: var(--tx);
+    font: 700 20px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.account-role {
+    font-size: 14px;
+    opacity: .7;
+}
+
+.account-email {
+    color: var(--tx);
+    font: 400 14px Inter, "Segoe UI", Arial, sans-serif;
+    opacity: .8;
+    word-break: break-all;
+}
+
+.account-version {
+    margin-top: 2px;
+    color: var(--tx);
+    font: 400 12px Inter, "Segoe UI", Arial, sans-serif;
+    opacity: .6;
+}
+
+.account-password {
+    width: 100%;
+    margin-top: 8px;
+    color: var(--ac) !important;
+}
+
+.account-password-card {
+    width: min(360px, calc(100vw - 32px));
+    padding: 24px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.account-password-card .fld,
+.account-password-card .in,
+.account-password-card .q-field {
+    width: 100%;
+}
+
+.confirm-card .q-field {
+    width: 100%;
+}
+
+.account-password-title {
+    color: var(--tx);
+    font: 700 20px Anybody, "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.account-password-hint {
+    color: var(--tx);
+    font: 400 12px Inter, "Segoe UI", Arial, sans-serif;
+    opacity: .65;
+    text-align: center;
+    margin-top: -8px;
+}
+
+.account-password-label {
+    color: var(--tx);
+    font: 600 14px Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.account-password-input {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.account-password-confirm {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.account-close {
+    margin-top: 8px;
+    color: var(--ac) !important;
+}
+
+.rail-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 10px;
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    color: var(--tx);
+    white-space: nowrap;
+}
+
+.rail.open .rail-item {
+    justify-content: flex-start;
+}
+
+.rail-item:hover {
+    background: var(--hd);
+}
+
+.rail-item.on {
+    background: var(--sel);
+    border-color: var(--ac);
+    font-weight: 600;
+}
+
+.rail-icon {
+    flex: none;
+    font-size: 22px;
+}
+
+.rail-label {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.rail.open .rail-label {
+    display: inline;
+}
+
+/* Аватары пользователей. */
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    font: 700 13px Anybody, "Segoe UI", Arial, sans-serif;
+}
+
+.avatar-lg {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+}
+
+.av-requester {
+    background: var(--av-requester-bg);
+    color: var(--av-requester-tx);
+}
+
+.av-agent {
+    background: var(--av-agent-bg);
+    color: var(--av-agent-tx);
+}
+
+.av-admin {
+    background: var(--av-admin-bg);
+    color: var(--av-admin-tx);
+}
+
+/* Сообщение чата: аватар рядом с пузырём. */
+.msg {
+    display: flex;
+    width: 100%;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.msg.mine {
+    flex-direction: row-reverse;
+}
+
+.msg .bub {
+    max-width: min(560px, 78%);
+}
+
+.msg.mine .bub {
+    align-self: flex-end;
+}

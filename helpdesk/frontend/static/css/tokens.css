@@ -1,0 +1,75 @@
+/*
+ * Дизайн-токены Helpdesk.
+ * Цвета задаются через CSS-переменные, чтобы страницы не хардкодили HEX.
+ */
+
+html body {
+    /* Quasar по умолчанию красит поля и кнопки в синий. */
+    --q-primary: var(--ac) !important;
+}
+
+body {
+    --bg: #f4eeff;
+    --tx: #4c1d95;
+    --hd: #f3e8ff;
+    --bd: #e9d5ff;
+    --sh: rgba(76, 29, 149, .08);
+    --c1: #e9d5ff;
+    --c2: #f3e8ff;
+    --sel: #f3e8ff;
+    --rb: #fff;
+    --rbd: #e9d5ff;
+    --ac: #4c1d95;
+    --pill: #f3e8ff;
+    --st-r: #e9d5ff;
+    --st-o: #fce7f3;
+    --bad-bg: #fdf0f4;
+    --bad-bd: #f5c2d3;
+    --bad-tx: #9d174d;
+    --av-requester-bg: #ede9fe;
+    --av-requester-tx: #5b21b6;
+    --av-agent-bg: #d1fae5;
+    --av-agent-tx: #047857;
+    --av-admin-bg: #ffedd5;
+    --av-admin-tx: #9a3412;
+}
+
+body.agent {
+    --bg: #f2fbf6;
+    --tx: #0f766e;
+    --hd: #e8f7ef;
+    --bd: #d1ead8;
+    --sh: rgba(15, 118, 110, .08);
+    --c1: #d4f1e0;
+    --c2: #e8f7ef;
+    --sel: #e8f7ef;
+    --rb: #f7fffc;
+    --rbd: #b7e4d7;
+    --ac: #0f766e;
+    --pill: #e8f7ef;
+    --st-r: #d4f1e0;
+    --st-o: #fbe4ea;
+    --bad-bg: #fdf0f2;
+    --bad-bd: #f3c6d0;
+    --bad-tx: #9f1239;
+}
+
+body.admin {
+    --bg: #fff9f4;
+    --tx: #401b01;
+    --hd: #fff;
+    --bd: #eaddd1;
+    --sh: rgba(15, 118, 110, .08);
+    --c1: #ffd2b5;
+    --c2: #fff0e4;
+    --sel: #fff0e4;
+    --rb: #fffcf7;
+    --rbd: #ffa87c;
+    --ac: #401b01;
+    --pill: #fff0e4;
+    --st-r: #ffe6cf;
+    --st-o: #fbd5c9;
+    --bad-bg: #fdece3;
+    --bad-bd: #f7b89b;
+    --bad-tx: #9a3412;
+}

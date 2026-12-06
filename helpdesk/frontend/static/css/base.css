@@ -1,0 +1,117 @@
+/*
+ * Базовые стили: сброс, фон, типографика, общий каркас.
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg) !important;
+    color: var(--tx);
+    font: 400 16px/1.2 Anybody, "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+body:before,
+body:after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body:before {
+    width: 520px;
+    height: 520px;
+    right: -224px;
+    top: -161px;
+    background: var(--c1);
+}
+
+body:after {
+    width: 560px;
+    height: 560px;
+    left: -133px;
+    bottom: -137px;
+    background: var(--c2);
+}
+
+/* NiceGUI-контейнер .nicegui-content выравнивает детей по левому краю
+   (align-items: flex-start), из-за чего страница сжимается по содержимому.
+   Растягиваем обёртку страницы на всю ширину. */
+/* Одностраничный каркас: все экраны живут внутри главной страницы. */
+.nicegui-content.spa-content {
+    padding: 0;
+    gap: 0;
+}
+
+.spa {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Внутренние переходы одностраничного каркаса: это не ссылки-адреса,
+   а элементы управления, поэтому адрес браузера не меняется. */
+[data-href] {
+    cursor: pointer;
+}
+
+[data-href]:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+}
+
+.pg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+svg.i {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(12px, 2.6vw, 50px);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Верхняя панель и рабочая область под ней. */
+.workspace {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.card {
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 18px 20px var(--sh);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
